@@ -45,3 +45,7 @@ At each checkpoint, record the evidence path and the next action in `project-pro
 ## Submission and presentation
 
 Submit the complete GIS package through the AIDA 2362 D2L assignment. For GIS-only work, Git is optional; a Git repository never replaces the required D2L QGIS package. If you are also taking other courses, this repository can hold permitted GIS project notes/history, but you still submit the GIS package in D2L. Present in class during Week 14 or Week 15. Keep weekly graded labs separate.
+
+## Shared project dates and class activities
+
+The final project is due in D2L on **December 7, 2026**. Check the course assignment for the exact time and required package. In-class presentations take place during Week 14 or Week 15; the presentation schedule will be posted in D2L. Each student will review at least one assigned classmate's repository or code plan and submit the peer-review template in D2L. The peer-review schedule and template will be posted in D2L. Complete all project work by the end of Week 15.

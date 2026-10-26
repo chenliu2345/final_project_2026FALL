@@ -45,3 +45,7 @@ Use `project-progress.md` to show evidence and the next action at each formative
 ## Submission and presentation
 
 Submit the clean course package through the AIDA 2154 D2L Final Professional Project assignment and include the repository evidence requested there. Present the working project in class in Week 14 or Week 15. Explain one result, the validation evidence, a limitation, and the human-review decision. Weekly graded labs remain separate.
+
+## Shared project dates and class activities
+
+The final project is due in D2L on **December 7, 2026**. Check the course assignment for the exact time and required package. In-class presentations take place during Week 14 or Week 15; the presentation schedule will be posted in D2L. Each student will review at least one assigned classmate's repository or code plan and submit the peer-review template in D2L. The peer-review schedule and template will be posted in D2L. Complete all project work by the end of Week 15.
