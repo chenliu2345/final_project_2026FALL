@@ -4,7 +4,7 @@
 
 ## Purpose and project case
 
-Complete an individual, evidence-led exploratory data analysis for a bounded facilities-maintenance decision. The supplied space-comfort service-event data are fictional and synthetic. The starter proves the package can run and helps you inspect data-quality choices; it is not a solution path or an approved project question. Propose a student-selected decision question and obtain the required formative scope check before treating it as your project. Do not make causal claims unless your design supports them.
+Complete an individual, evidence-led exploratory data analysis for the approved project question, “Greenness and Chronic Disease Prevalence across Alberta Local Geographic Areas.” The unit of analysis is the 132 official Alberta Local Geographic Areas, using the available 2023 green percentage and chronic-disease prevalence measures. The analysis should describe patterns, associations, subgroup differences, uncertainty, and data limitations; it must not claim that greenness causes or prevents chronic disease unless a design supports that conclusion. Public or otherwise explicitly permitted external data may be used when its source, licence, version, and provenance are documented.
 
 ## How to approach the work
 

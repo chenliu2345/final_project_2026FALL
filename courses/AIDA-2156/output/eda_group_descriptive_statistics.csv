@@ -1,0 +1,5 @@
+,Green %,Green %,Green %,Green %,Green %,Green %,Diabetes %,Diabetes %,Diabetes %,Diabetes %,Diabetes %,Diabetes %,Hypertension %,Hypertension %,Hypertension %,Hypertension %,Hypertension %,Hypertension %,COPD %,COPD %,COPD %,COPD %,COPD %,COPD %,IHD %,IHD %,IHD %,IHD %,IHD %,IHD %
+,count,mean,median,std,min,max,count,mean,median,std,min,max,count,mean,median,std,min,max,count,mean,median,std,min,max,count,mean,median,std,min,max
+Urban group,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+NON-URBAN-DOMINANT,92,87.7732,99.0657,22.2132,11.0001,99.9798,92,8.8432,8.6307,1.941,4.7074,18.778,92,21.5126,21.5695,2.6695,14.255,28.563,92,3.3513,3.1059,1.2499,1.2388,8.2016,92,4.2877,4.2478,0.7704,2.5248,6.8381
+URBAN-DOMINANT,40,44.0321,44.0827,22.5531,3.643,81.9055,40,9.0957,9.1374,2.0889,5.7898,14.196,40,20.0936,20.026,2.3648,15.825,25.18,40,2.5322,2.3372,1.0058,1.1336,4.9218,40,3.5219,3.5304,0.6762,2.6583,6.5983

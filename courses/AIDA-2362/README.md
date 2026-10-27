@@ -4,12 +4,12 @@
 
 ## Purpose and tool boundary
 
-Build one fictional facilities-maintenance spatial decision package around a bounded question. Name the decision-maker, action, unit, geographic extent, time period, map scale, and consequences of error. QGIS is the core tool. Python may extend the work, but it cannot replace the QGIS evidence chain. Do not use real sensitive locations or claim operational readiness. Paid services, specialized hardware, mandatory Docker, or deployment are not required.
+Build one bounded GIS decision package around the approved question, “Greenness and Chronic Disease Prevalence across Alberta Local Geographic Areas.” Use the 132 official Alberta LGAs as the spatial unit and document the 2023 greenness and health-data context. Name the intended audience, decision or interpretation supported by the maps, geographic extent, time period, map scale, and consequences of error. QGIS is the core tool. Python may extend the work, but it cannot replace the QGIS evidence chain. Do not use personal or restricted health records, identify individuals, or claim that a spatial association is causal or operationally actionable without further evidence.
 
 ## How to approach the work
 
 1. **Set the spatial decision.** Define user/action, features and area/time included, map scale, decision threshold if appropriate, uncertainty, and no-go conditions.
-2. **Check every layer.** Record source, licence/permission, date/version, CRS, coordinate units, scale, fields, and limitations. Keep data within the approved fictional/supplied boundary.
+2. **Check every layer.** Record source, licence/permission, date/version, CRS, coordinate units, scale, fields, and limitations. Keep the analysis within the approved Alberta LGA boundary and the documented 2023 study period.
 3. **Build a reproducible QGIS chain.** Use documented processing history/model and/or code. Use stable identifiers and test joins/cardinality, geometry validity, missingness, CRS transformations, units, and output counts.
 4. **Compare a baseline and changed setting.** Preserve a simple baseline and at least one changed-variable sensitivity test. Report which locations/IDs/counts move and whether the decision changes.
 5. **Communicate the result accessibly.** Provide a readable decision map and an exact text/table equivalent; explain symbology, scale, uncertainty, and who should use the result.

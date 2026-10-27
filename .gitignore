@@ -1,7 +1,12 @@
 # Local Python environments and caches
 .venv/
 venv/
+.eda_packages/
+.gis_packages/
+**/.eda_packages/
+**/.gis_packages/
 __pycache__/
+**/__pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
@@ -16,3 +21,20 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+*.tmp
+~$*
+tmp/
+**/tmp/
+
+# Large raw remote-sensing datasets
+andvi_mivdn_2023/
+**/andvi_mivdn_2023/
+S2B_MSIL2A_*.SAFE/
+**/S2B_MSIL2A_*.SAFE/
+*.SAFE/
+**/*.SAFE/
+
+# Keep large source rasters out of Git; document their source and download steps instead
+Greengrey classification for southern Canada 2023/ggc_cvg_2023.tif
+shared-resources/data/raw/ggc_cvg_2023.tif
+shared-resources/data/raw/andvi_mivdn_2023.tif

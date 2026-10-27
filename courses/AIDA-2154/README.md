@@ -4,11 +4,11 @@
 
 ## Purpose and boundary
 
-Develop a bounded, reproducible computer-vision inspection prototype for a facilities-maintenance question. Use only supplied or explicitly approved data and keep the implementation CPU-bounded. This is a teaching prototype, not a deployed product. A personal recording is never required. Do not connect to a live employer system or claim operational readiness.
+Develop a bounded, reproducible computer-vision or image-analysis prototype that supports the project question, “Greenness and Chronic Disease Prevalence across Alberta Local Geographic Areas.” The contribution should focus on extracting or validating a greenness measure from approved imagery or image-derived inputs for the 132 Alberta LGAs. Use only permitted public or course-approved data and keep the implementation CPU-bounded. This is a teaching prototype, not a deployed public-health or land-management system. Do not claim that image-derived greenness proves a causal health effect or that the result is operationally ready.
 
 ## How to approach the work
 
-1. **Frame one inspection decision.** Name the user, decision, object/task, intended use and non-use, and the consequence of an incorrect result.
+1. **Frame one image-analysis decision.** Name the user, decision, image or image-derived task, intended use and non-use, and the consequence of an incorrect greenness estimate or classification.
 2. **Confirm data authority and feasibility.** Document dataset source, permission/licence, consent/privacy, file identity, labels, and compute limits before substantive analysis.
 3. **Plan validation before tuning.** Fix a defensible train/validation/test split and leakage controls; state metrics and error slices before comparing approaches.
 4. **Build a simple baseline.** Implement a transparent baseline and the chosen approach; use repeatable commands, fixed seeds where applicable, and record code/data/model identities.
