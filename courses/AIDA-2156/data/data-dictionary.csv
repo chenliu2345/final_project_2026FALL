@@ -1,0 +1,10 @@
+field,meaning,unit,grain,source_or_derivation,missing_code
+LGA Code,Official Alberta Local Geographic Area identifier,text,one per LGA,official boundary and health join,blank not permitted
+LGA Name,LGA display name,text,one per LGA,health/green join,blank not permitted
+URBAN,Official LGA urban classification,text,one per LGA,green percentage source,blank not permitted
+Year,Health observation year,year,one per LGA,health source,blank not permitted
+Green %,Valid raster pixels classified as green,percent,one per LGA,2023 green classification raster summary,blank not permitted
+Diabetes %,Age-standardized diabetes prevalence rate,percent,one per LGA,health table Figure 4.2,blank not permitted
+Hypertension %,Age-standardized hypertension prevalence rate,percent,one per LGA,health table Figure 4.2,blank not permitted
+COPD %,Age-standardized COPD prevalence rate,percent,one per LGA,health table Figure 4.2,blank not permitted
+IHD %,Age-standardized ischemic heart disease prevalence rate,percent,one per LGA,health table Figure 4.2,blank not permitted

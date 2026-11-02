@@ -1,0 +1,17 @@
+Specification,Outcome,N,Pearson r,Pearson p-value,Spearman rho,Spearman p-value,Direction
+Base: all LGAs,Diabetes,132,0.069371,0.428971,0.171829,0.050095,positive
+Base: all LGAs,Hypertension,132,0.227484,0.009495,0.358244,4.4e-05,positive
+Base: all LGAs,COPD,132,0.376278,1.8e-05,0.537659,0.0,positive
+Base: all LGAs,Ischemic heart disease,132,0.354994,5.2e-05,0.591226,0.0,positive
+Sensitivity: trim 5% Green extremes,Diabetes,118,0.031156,0.737205,0.109496,0.238276,positive
+Sensitivity: trim 5% Green extremes,Hypertension,118,0.206631,0.026049,0.337757,0.000275,positive
+Sensitivity: trim 5% Green extremes,COPD,118,0.356086,0.000125,0.498099,0.0,positive
+Sensitivity: trim 5% Green extremes,Ischemic heart disease,118,0.388239,2.9e-05,0.578971,0.0,positive
+Sensitivity: urban-dominant only,Diabetes,40,0.144379,0.37346,0.136398,0.400453,positive
+Sensitivity: urban-dominant only,Hypertension,40,0.127869,0.43056,0.111445,0.492088,positive
+Sensitivity: urban-dominant only,COPD,40,0.082203,0.612343,0.013133,0.935475,positive
+Sensitivity: urban-dominant only,Ischemic heart disease,40,0.047489,0.769718,0.200938,0.215469,positive
+Sensitivity: non-urban-dominant only,Diabetes,92,0.148726,0.158263,0.391344,0.000205,positive
+Sensitivity: non-urban-dominant only,Hypertension,92,0.070075,0.506184,0.408861,0.000105,positive
+Sensitivity: non-urban-dominant only,COPD,92,0.300177,0.004403,0.634958,0.0,positive
+Sensitivity: non-urban-dominant only,Ischemic heart disease,92,0.117761,0.263917,0.532713,0.0,positive

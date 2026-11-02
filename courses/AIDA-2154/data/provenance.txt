@@ -1,0 +1,8 @@
+Boundary: shared-resources/data/raw/alberta_lga_official.geojson; official 132 Alberta LGA polygons.
+Baseline raster: shared-resources/data/raw/ggc_cvg_2023.tif; 2023 categorical greenness product. Existing project processing defines class value 2 as green.
+Validation raster: shared-resources/andvi_mivdn_2023/andvi_mivdn_2023.tif; 2023 float vegetation-index raster, used as an independent image-derived comparison. The local metadata labels the band `mean` but does not establish a conventional NDVI scale.
+Existing comparison table: shared-resources/data/raw/lga_green_percentage_2023.csv; current project output from the GGC workflow.
+Spatial metadata observed in local TIFF tags: 230 m pixels; NAD83 / Alberta Albers; both rasters have matching dimensions and spatial reference in the local files.
+Permission/licence: verify the source licence and redistribution terms before final D2L packaging. Do not add credentials, restricted imagery, or individual-level records.
+Observed storage note: the local raster uses -3.4028235e38 as NoData and has valid values roughly from 10,000 to 19,880; the script excludes NoData and does not impose an unverified physical threshold.
+Limits: index rank agreement is not ground truth; raster pixels may mix land covers; class definitions and season/date choices affect measurement.

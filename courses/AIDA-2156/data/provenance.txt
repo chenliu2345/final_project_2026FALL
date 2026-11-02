@@ -1,0 +1,7 @@
+Input: aida2156_eda_ready_2023.csv
+Source: derived within this repository from shared-resources/data/raw/figure-4.2.xlsx and shared-resources/data/raw/lga_green_percentage_2023.csv.
+Permission: public or instructor-approved project inputs as documented in shared project materials; verify final redistribution terms before D2L packaging.
+Grain: one row per official Alberta LGA; 132 rows; year 2023.
+Preparation: health records were filtered to local records, pivoted by disease, and joined one-to-one to the green percentage table by LGA Code.
+Privacy: area-level aggregates only; no individual health records are included.
+Known limits: Green % includes natural and agricultural land; denominators differ; nearby LGAs may be spatially dependent; association is not causation.

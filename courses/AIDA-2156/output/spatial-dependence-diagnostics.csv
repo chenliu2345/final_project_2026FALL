@@ -1,0 +1,6 @@
+Measure,N,K nearest neighbours,Moran I,Interpretation
+Green %,132,5,0.651613,diagnostic only; not an adjusted inferential model
+Diabetes,132,5,0.31602,diagnostic only; not an adjusted inferential model
+Hypertension,132,5,0.476124,diagnostic only; not an adjusted inferential model
+COPD,132,5,0.447796,diagnostic only; not an adjusted inferential model
+Ischemic heart disease,132,5,0.544036,diagnostic only; not an adjusted inferential model

@@ -1,0 +1,11 @@
+field,meaning,unit,grain,source_or_derivation,missing_code
+LGA Code,Official Alberta Local Geographic Area identifier,text,one per LGA,official boundary,blank not permitted
+URBAN,Official LGA urban classification,text,one per LGA,official boundary,blank not permitted
+GGC Green %,Percentage of valid GGC pixels with class value 2,percent,one per LGA,2023 GGC raster zonal summary,blank not permitted
+Existing Green %,Previously calculated project green percentage,percent,one per LGA,lga_green_percentage_2023.csv,blank not permitted
+Index mean,Mean of valid pixels in the independent vegetation-index raster,raster units,one per LGA,2023 vegetation-index zonal summary,blank not permitted
+Index median,Median of valid pixels in the independent vegetation-index raster,raster units,one per LGA,2023 vegetation-index zonal summary,blank not permitted
+GGC rank,Percentile rank of GGC Green % across LGAs,percentile,one per LGA,derived,blank not permitted
+Index mean rank,Percentile rank of Index mean across LGAs,percentile,one per LGA,derived,blank not permitted
+Absolute rank difference,Absolute difference between the two percentile ranks,rank points,one per LGA,derived,blank not permitted
+Absolute difference,Absolute difference between GGC and existing Green %,percentage points,one per LGA,derived,blank not permitted

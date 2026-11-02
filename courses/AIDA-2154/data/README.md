@@ -1,3 +1,3 @@
 # data
 
-Use this folder only for the evidence described in the current D2L instructions for this course. Add a short note here when you place files in the folder. Do not add restricted data or credentials.
+The image inputs remain in `shared-resources/` so that the three course packages use one documented source. The 2154 prototype uses the official 132-LGA boundary, the 2023 GGC categorical raster, the 2023 NDVI raster, and the existing LGA Green % table. No individual or restricted imagery is used.

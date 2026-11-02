@@ -1,5 +1,5 @@
-Outcome,N,Pearson r,Pearson p-value,Spearman rho,Spearman p-value,Slope per 1 percentage-point Green %,Intercept,R-squared,Regression p-value
-Diabetes,132,0.069371,0.429302,0.171829,0.048831,0.00458,8.578348,0.004812,0.429302
-Hypertension,132,0.227484,0.00871,0.358244,2.5e-05,0.020109,19.584052,0.051749,0.00871
-COPD,132,0.376278,9e-06,0.537659,0.0,0.015499,1.948191,0.141585,9e-06
-Ischemic heart disease,132,0.354994,3e-05,0.591226,0.0,0.009702,3.332703,0.12602,3e-05
+Outcome,N,Pearson r,Pearson p-value,Pearson bootstrap 95% low,Pearson bootstrap 95% high,Spearman rho,Spearman p-value,Slope per 1 percentage-point Green %,Slope bootstrap 95% low,Slope bootstrap 95% high,Intercept,R-squared,Regression p-value
+Diabetes,132,0.069371,0.428971,-0.118527,0.234785,0.171829,0.050095,0.00458,-0.007184,0.016373,8.578348,0.004812,0.428971
+Hypertension,132,0.227484,0.009495,0.058085,0.397115,0.358244,4.4e-05,0.020109,0.004452,0.037204,19.584052,0.051749,0.009495
+COPD,132,0.376278,1.8e-05,0.249269,0.490798,0.537659,0.0,0.015499,0.009531,0.022325,1.948191,0.141585,1.8e-05
+Ischemic heart disease,132,0.354994,5.2e-05,0.115992,0.571898,0.591226,0.0,0.009702,0.003538,0.015632,3.332703,0.12602,5.2e-05

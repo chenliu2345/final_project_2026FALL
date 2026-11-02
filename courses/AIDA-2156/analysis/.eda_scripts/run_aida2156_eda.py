@@ -1,200 +1,209 @@
+"""Reproducible AIDA 2156 exploratory analysis."""
+
 from pathlib import Path
+import json
+from math import erfc, sqrt
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
-import seaborn as sns
-from scipy.stats import linregress, pearsonr, spearmanr
+
+COURSE = Path(__file__).resolve().parents[2]
+PROJECT = COURSE.parents[1]
+INPUT = COURSE / "data" / "aida2156_eda_ready_2023.csv"
+BOUNDARY = PROJECT / "shared-resources" / "data" / "raw" / "alberta_lga_official.geojson"
+OUTPUT = COURSE / "output"
+OUTPUT.mkdir(exist_ok=True)
+DISEASES = {"Diabetes %": "Diabetes", "Hypertension %": "Hypertension", "COPD %": "COPD", "IHD %": "Ischemic heart disease"}
+MEASURES = ["Green %", *DISEASES.keys()]
+SEED = 2156
+BOOTSTRAPS = 2000
 
 
-ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "aida2156_eda_ready_2023.csv"
-OUT = ROOT / "eda_outputs"
-OUT.mkdir(exist_ok=True)
+def pearson_stat(x, y):
+    x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    return float(np.corrcoef(x, y)[0, 1])
 
-DISEASES = {
-    "Diabetes %": "Diabetes",
-    "Hypertension %": "Hypertension",
-    "COPD %": "COPD",
-    "IHD %": "Ischemic heart disease",
-}
+
+def pvalue_from_r(r, n):
+    # Normal approximation is used only as a descriptive screening value.
+    z = abs(float(r)) * sqrt(max(n - 2, 1))
+    return float(erfc(z / sqrt(2)))
+
+
+def rank_values(values):
+    return pd.Series(values).rank(method="average").to_numpy()
+
+
+def regression_summary(x, y):
+    x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    slope = float(np.cov(x, y, ddof=1)[0, 1] / np.var(x, ddof=1))
+    intercept = float(y.mean() - slope * x.mean())
+    r = pearson_stat(x, y)
+    return slope, intercept, r, r * r, pvalue_from_r(r, len(x))
 
 
 def add_group(df):
-    urban_values = {"METRO", "URBAN"}
-    df = df.copy()
-    df["Urban group"] = df["URBAN"].where(
-        df["URBAN"].isin(urban_values), "NON-URBAN-DOMINANT"
-    )
-    df.loc[df["Urban group"].isin(urban_values), "Urban group"] = "URBAN-DOMINANT"
-    return df
+    out = df.copy()
+    out["Urban group"] = np.where(out["URBAN"].isin({"METRO", "URBAN"}), "URBAN-DOMINANT", "NON-URBAN-DOMINANT")
+    return out
 
 
-def main():
-    sns.set_theme(style="whitegrid", context="notebook")
-    df = add_group(pd.read_csv(INPUT))
+def validate_input(df):
+    required = {"LGA Code", "LGA Name", "URBAN", "Year", *MEASURES}
+    missing = required.difference(df.columns)
+    if missing:
+        raise AssertionError(f"Missing required columns: {sorted(missing)}")
+    if len(df) != 132 or df["LGA Code"].nunique() != 132:
+        raise AssertionError("Expected 132 unique LGA records")
+    if df[MEASURES].isna().any().any():
+        raise AssertionError("Analysis fields contain missing values")
+    if set(df["Year"].astype(int)) != {2023}:
+        raise AssertionError("Expected 2023 records only")
+    for col in MEASURES:
+        if not df[col].between(0, 100).all():
+            raise AssertionError(f"Values outside 0-100 range: {col}")
 
-    # Descriptive statistics for the main exposure and outcomes.
-    measure_cols = ["Green %", *DISEASES.keys()]
-    desc = df[measure_cols].describe().T.reset_index().rename(columns={"index": "Measure"})
-    desc.to_csv(OUT / "eda_descriptive_statistics.csv", index=False)
 
-    # Group summaries for the planned exploratory comparison.
-    group_desc = (
-        df.groupby("Urban group")[measure_cols]
-        .agg(["count", "mean", "median", "std", "min", "max"])
-        .round(4)
-    )
-    group_desc.to_csv(OUT / "eda_group_descriptive_statistics.csv")
+def bootstrap_stat(x, y, statistic, seed=SEED, n=BOOTSTRAPS):
+    rng = np.random.default_rng(seed)
+    x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+    values = []
+    for _ in range(n):
+        idx = rng.integers(0, len(x), len(x))
+        values.append(statistic(x[idx], y[idx]))
+    return float(np.quantile(values, 0.025)), float(np.quantile(values, 0.975))
 
-    # Pearson, Spearman, and simple linear regression for each outcome.
-    rows = []
-    for disease_col, label in DISEASES.items():
-        x = df["Green %"]
-        y = df[disease_col]
-        pearson_r, pearson_p = pearsonr(x, y)
-        spearman_rho, spearman_p = spearmanr(x, y)
-        regression = linregress(x, y)
-        rows.append(
-            {
-                "Outcome": label,
-                "N": len(df),
-                "Pearson r": pearson_r,
-                "Pearson p-value": pearson_p,
-                "Spearman rho": spearman_rho,
-                "Spearman p-value": spearman_p,
-                "Slope per 1 percentage-point Green %": regression.slope,
-                "Intercept": regression.intercept,
-                "R-squared": regression.rvalue**2,
-                "Regression p-value": regression.pvalue,
-            }
-        )
-    corr = pd.DataFrame(rows).round(6)
-    corr.to_csv(OUT / "eda_correlation_regression_results.csv", index=False)
 
-    # Exploratory correlations within the two planned groups.
-    subgroup_rows = []
-    for group, sub in df.groupby("Urban group"):
-        for disease_col, label in DISEASES.items():
-            pearson_r, pearson_p = pearsonr(sub["Green %"], sub[disease_col])
-            spearman_rho, spearman_p = spearmanr(sub["Green %"], sub[disease_col])
-            subgroup_rows.append(
-                {
-                    "Urban group": group,
-                    "N": len(sub),
-                    "Outcome": label,
-                    "Pearson r": pearson_r,
-                    "Pearson p-value": pearson_p,
-                    "Spearman rho": spearman_rho,
-                    "Spearman p-value": spearman_p,
-                }
-            )
-    subgroup = pd.DataFrame(subgroup_rows).round(6)
-    subgroup.to_csv(OUT / "eda_subgroup_correlation_results.csv", index=False)
+def slope_stat(x, y):
+    return regression_summary(x, y)[0]
 
-    # Distribution figure.
-    long = df.melt(
-        id_vars=["LGA Code", "Urban group"],
-        value_vars=measure_cols,
-        var_name="Measure",
-        value_name="Value",
-    )
-    g = sns.FacetGrid(long, col="Measure", col_wrap=3, sharex=False, sharey=False, height=3.2)
-    g.map_dataframe(sns.histplot, x="Value", bins=16, color="#2d6a4f")
-    g.set_titles("{col_name}")
-    g.set_axis_labels("Value", "Number of LGAs")
-    g.fig.suptitle("Distributions of greenness and chronic disease prevalence", y=1.03)
-    g.fig.tight_layout()
-    g.savefig(OUT / "eda_distributions.png", dpi=220, bbox_inches="tight")
-    plt.close(g.fig)
 
-    # Scatter plots with simple linear trend lines.
+def nested_coordinates(value):
+    if not value:
+        return []
+    if isinstance(value[0], (int, float)):
+        return [value]
+    result = []
+    for child in value:
+        result.extend(nested_coordinates(child))
+    return result
+
+
+def lga_centroids():
+    source = json.loads(BOUNDARY.read_text(encoding="utf-8"))
+    result = {}
+    for feature in source["features"]:
+        points = nested_coordinates(feature["geometry"]["coordinates"])
+        result[feature["properties"]["LOCAL_CODE"]] = (np.mean([p[0] for p in points]), np.mean([p[1] for p in points]))
+    return result
+
+
+def knn_moran(values, coords, k=5):
+    arr, xy = np.asarray(values, dtype=float), np.asarray(coords, dtype=float)
+    z = arr - arr.mean()
+    distances = np.sqrt(((xy[:, None, :] - xy[None, :, :]) ** 2).sum(axis=2))
+    np.fill_diagonal(distances, np.inf)
+    neighbours = np.argsort(distances, axis=1)[:, :k]
+    numerator = sum(z[i] * z[j] for i in range(len(z)) for j in neighbours[i])
+    return float(len(z) / (len(z) * k) * numerator / (z**2).sum())
+
+
+def make_figures(df):
+    plt.style.use("seaborn-v0_8-whitegrid")
+    fig, axes = plt.subplots(2, 3, figsize=(13, 7), constrained_layout=True)
+    for ax, measure in zip(axes.flat, MEASURES):
+        ax.hist(df[measure], bins=16, color="#2d6a4f", edgecolor="white")
+        ax.set_title(measure)
+        ax.set_xlabel("Percent")
+        ax.set_ylabel("Number of LGAs")
+    for ax in axes.flat[len(MEASURES):]:
+        ax.axis("off")
+    fig.suptitle("Distributions of greenness and chronic disease prevalence")
+    fig.savefig(OUTPUT / "eda_distributions.png", dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
     fig, axes = plt.subplots(2, 2, figsize=(12, 9), constrained_layout=True)
-    palette = {"URBAN-DOMINANT": "#d95f02", "NON-URBAN-DOMINANT": "#1b9e77"}
-    for ax, (disease_col, label) in zip(axes.flat, DISEASES.items()):
-        sns.scatterplot(
-            data=df,
-            x="Green %",
-            y=disease_col,
-            hue="Urban group",
-            palette=palette,
-            s=48,
-            alpha=0.82,
-            ax=ax,
-            legend=ax is axes.flat[0],
-        )
-        sns.regplot(data=df, x="Green %", y=disease_col, scatter=False, color="#333333", ax=ax)
+    colours = {"URBAN-DOMINANT": "#d95f02", "NON-URBAN-DOMINANT": "#1b9e77"}
+    for ax, (disease, label) in zip(axes.flat, DISEASES.items()):
+        for group, sub in df.groupby("Urban group"):
+            ax.scatter(sub["Green %"], sub[disease], s=42, alpha=0.8, color=colours[group], label=group)
+        fit = regression_summary(df["Green %"], df[disease])
+        x = np.linspace(df["Green %"].min(), df["Green %"].max(), 100)
+        ax.plot(x, fit[1] + fit[0] * x, color="#333333", linewidth=1.5)
         ax.set_title(label)
         ax.set_xlabel("LGA Green %")
         ax.set_ylabel("Age-standardized prevalence rate (%)")
-    handles, labels = axes.flat[0].get_legend_handles_labels()
-    if handles:
-        axes.flat[0].legend(handles, labels, title="Group", loc="best")
-    fig.suptitle("LGA-level greenness and chronic disease prevalence", fontsize=15)
-    fig.savefig(OUT / "eda_green_disease_scatterplots.png", dpi=220, bbox_inches="tight")
+    axes.flat[0].legend(title="Group", fontsize=8)
+    fig.suptitle("LGA-level greenness and chronic disease prevalence")
+    fig.savefig(OUTPUT / "eda_green_disease_scatterplots.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
 
-    # Green % by official rural-urban classification.
+    order = df.groupby("URBAN")["Green %"].median().sort_values().index
     fig, ax = plt.subplots(figsize=(10, 5.5))
-    order = (
-        df.groupby("URBAN")["Green %"]
-        .median()
-        .sort_values()
-        .index
-        .tolist()
-    )
-    sns.boxplot(data=df, x="URBAN", y="Green %", order=order, color="#95d5b2", ax=ax)
-    sns.stripplot(data=df, x="URBAN", y="Green %", order=order, color="#1b4332", alpha=0.65, size=4, ax=ax)
-    ax.set_title("Green % across Alberta Health LGA classifications")
+    data = [df.loc[df["URBAN"] == name, "Green %"] for name in order]
+    ax.boxplot(data, tick_labels=order, patch_artist=True, boxprops={"facecolor": "#95d5b2"})
+    ax.set_title("Green % across Alberta health LGA classifications")
     ax.set_xlabel("LGA classification")
     ax.set_ylabel("Green %")
     ax.tick_params(axis="x", rotation=35)
     fig.tight_layout()
-    fig.savefig(OUT / "eda_green_by_urban_classification.png", dpi=220, bbox_inches="tight")
+    fig.savefig(OUTPUT / "eda_green_by_urban_classification.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
 
-    # Compact human-readable summary.
-    summary = []
-    summary.append("# AIDA 2156 EDA Summary\n")
-    summary.append("## Data check\n")
-    summary.append(f"- Observations: {len(df)} LGA-level records")
-    summary.append(f"- Missing values in the analysis table: {int(df[measure_cols].isna().sum().sum())}")
-    summary.append("- Urban-dominant definition: METRO or URBAN")
-    summary.append(f"- Urban-dominant LGAs: {(df['Urban group'] == 'URBAN-DOMINANT').sum()}")
-    summary.append(f"- Non-urban-dominant LGAs: {(df['Urban group'] == 'NON-URBAN-DOMINANT').sum()}\n")
-    summary.append("## Main descriptive results\n")
-    summary.append(
-        f"- Green %: mean {df['Green %'].mean():.2f}, median {df['Green %'].median():.2f}, "
-        f"range {df['Green %'].min():.2f} to {df['Green %'].max():.2f}."
-    )
+
+def main():
+    df = add_group(pd.read_csv(INPUT))
+    validate_input(df)
+    df[MEASURES].describe().T.reset_index().rename(columns={"index": "Measure"}).to_csv(OUTPUT / "eda_descriptive_statistics.csv", index=False)
+    df.groupby("Urban group")[MEASURES].agg(["count", "mean", "median", "std", "min", "max"]).round(4).to_csv(OUTPUT / "eda_group_descriptive_statistics.csv")
+
+    association_rows = []
+    for disease, label in DISEASES.items():
+        x, y = df["Green %"], df[disease]
+        fit = regression_summary(x, y)
+        p = pearson_stat(x, y)
+        s = pearson_stat(rank_values(x), rank_values(y))
+        p_lo, p_hi = bootstrap_stat(x, y, pearson_stat, seed=SEED)
+        s_lo, s_hi = bootstrap_stat(x, y, slope_stat, seed=SEED + 1)
+        association_rows.append({"Outcome": label, "N": len(df), "Pearson r": p, "Pearson p-value": pvalue_from_r(p, len(df)), "Pearson bootstrap 95% low": p_lo, "Pearson bootstrap 95% high": p_hi, "Spearman rho": s, "Spearman p-value": pvalue_from_r(s, len(df)), "Slope per 1 percentage-point Green %": fit[0], "Slope bootstrap 95% low": s_lo, "Slope bootstrap 95% high": s_hi, "Intercept": fit[1], "R-squared": fit[3], "Regression p-value": fit[4]})
+    associations = pd.DataFrame(association_rows).round(6)
+    associations.to_csv(OUTPUT / "eda_correlation_regression_results.csv", index=False)
+
+    subgroup_rows = []
+    for group, sub in df.groupby("Urban group"):
+        for disease, label in DISEASES.items():
+            p = pearson_stat(sub["Green %"], sub[disease])
+            s = pearson_stat(rank_values(sub["Green %"]), rank_values(sub[disease]))
+            subgroup_rows.append({"Urban group": group, "N": len(sub), "Outcome": label, "Pearson r": p, "Pearson p-value": pvalue_from_r(p, len(sub)), "Spearman rho": s, "Spearman p-value": pvalue_from_r(s, len(sub))})
+    pd.DataFrame(subgroup_rows).round(6).to_csv(OUTPUT / "eda_subgroup_correlation_results.csv", index=False)
+
+    trimmed = df[(df["Green %"] >= df["Green %"].quantile(0.05)) & (df["Green %"] <= df["Green %"].quantile(0.95))]
+    specifications = {"Base: all LGAs": df, "Sensitivity: trim 5% Green extremes": trimmed, "Sensitivity: urban-dominant only": df[df["Urban group"] == "URBAN-DOMINANT"], "Sensitivity: non-urban-dominant only": df[df["Urban group"] == "NON-URBAN-DOMINANT"]}
+    sensitivity_rows = []
+    for spec, sub in specifications.items():
+        for disease, label in DISEASES.items():
+            p = pearson_stat(sub["Green %"], sub[disease])
+            s = pearson_stat(rank_values(sub["Green %"]), rank_values(sub[disease]))
+            sensitivity_rows.append({"Specification": spec, "Outcome": label, "N": len(sub), "Pearson r": p, "Pearson p-value": pvalue_from_r(p, len(sub)), "Spearman rho": s, "Spearman p-value": pvalue_from_r(s, len(sub)), "Direction": "positive" if p >= 0 else "negative"})
+    pd.DataFrame(sensitivity_rows).round(6).to_csv(OUTPUT / "sensitivity-results.csv", index=False)
+
+    centroids = lga_centroids()
+    coords = df["LGA Code"].map(centroids).tolist()
+    spatial_rows = []
+    for col, label in [("Green %", "Green %"), *DISEASES.items()]:
+        spatial_rows.append({"Measure": label, "N": len(df), "K nearest neighbours": 5, "Moran I": knn_moran(df[col], coords), "Interpretation": "diagnostic only; not an adjusted inferential model"})
+    pd.DataFrame(spatial_rows).round(6).to_csv(OUTPUT / "spatial-dependence-diagnostics.csv", index=False)
+
+    make_figures(df)
+    summary = ["# AIDA 2156 EDA Summary", "", "## Data check", f"- Observations: {len(df)} official LGA-level records.", f"- Missing values in analysis fields: {int(df[MEASURES].isna().sum().sum())}.", "- Study year: 2023.", f"- Urban-dominant LGAs: {(df['Urban group'] == 'URBAN-DOMINANT').sum()}; non-urban-dominant LGAs: {(df['Urban group'] == 'NON-URBAN-DOMINANT').sum()}.", "", "## Main descriptive results", f"- Green % mean={df['Green %'].mean():.2f}, median={df['Green %'].median():.2f}, range={df['Green %'].min():.2f} to {df['Green %'].max():.2f}."]
     for group, sub in df.groupby("Urban group"):
         summary.append(f"- {group}: n={len(sub)}, mean Green %={sub['Green %'].mean():.2f}.")
-    summary.append("\n## Association results\n")
-    summary.append("See `eda_correlation_regression_results.csv` for the complete results.")
-    for _, row in corr.iterrows():
-        summary.append(
-            f"- {row['Outcome']}: Pearson r={row['Pearson r']:.3f}; "
-            f"Spearman rho={row['Spearman rho']:.3f}; R-squared={row['R-squared']:.3f}."
-        )
-    summary.append("\n## Subgroup results\n")
-    summary.append("Subgroup correlations are exploratory and are reported separately in `eda_subgroup_correlation_results.csv`.")
-    for group in ["URBAN-DOMINANT", "NON-URBAN-DOMINANT"]:
-        sub = subgroup[subgroup["Urban group"] == group]
-        summary.append(f"- {group} (n={int(sub['N'].iloc[0])}):")
-        for _, row in sub.iterrows():
-            summary.append(
-                f"  - {row['Outcome']}: Pearson r={row['Pearson r']:.3f}; "
-                f"Spearman rho={row['Spearman rho']:.3f}."
-            )
-    summary.append("\n## Interpretation limits\n")
-    summary.append("These are exploratory, area-level associations. They do not show that greenness causes differences in disease prevalence.")
-    summary.append("The Green % measure includes natural and agricultural land, especially in large rural LGAs, and may not represent residents' access to usable green space.")
-    summary.append("Urban and non-urban comparisons should be interpreted as exploratory because the groups are unequal in size and differ in many ways beyond greenness.")
-    (OUT / "AIDA2156_EDA_summary.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
-
-    print(f"rows={len(df)}")
-    print(f"missing={int(df[measure_cols].isna().sum().sum())}")
-    print(corr.to_string(index=False))
-    print(f"outputs={OUT}")
+    summary.extend(["", "## Association results"])
+    for _, row in associations.iterrows():
+        summary.append(f"- {row['Outcome']}: Pearson r={row['Pearson r']:.3f} (bootstrap 95% CI {row['Pearson bootstrap 95% low']:.3f} to {row['Pearson bootstrap 95% high']:.3f}); Spearman rho={row['Spearman rho']:.3f}.")
+    summary.extend(["", "## Sensitivity and uncertainty", "- Bootstrap intervals describe resampling uncertainty under an approximate independent-LGA assumption; they are not population-level causal confidence intervals.", "- `sensitivity-results.csv` compares all LGAs, trimmed Green % extremes, and the two urban-group subsets.", "- `spatial-dependence-diagnostics.csv` reports a 5-nearest-neighbour Moran diagnostic. Nearby LGAs may not be independent, so simple p-values should not be treated as definitive.", "- The many outcomes and subgroup comparisons are exploratory and should not be presented as a single confirmatory test.", "", "## Interpretation limits", "- These are area-level associations and do not show that greenness causes differences in disease prevalence.", "- Green % includes natural and agricultural land and may not represent residents' access to usable green space.", "- Urban and non-urban groups differ in many characteristics beyond greenness."])
+    (OUTPUT / "AIDA2156_EDA_summary.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

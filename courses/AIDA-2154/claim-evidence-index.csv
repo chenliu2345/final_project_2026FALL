@@ -1,0 +1,5 @@
+claim_id,claim,fields_or_check,method,output,limitation,release_status
+C1,All 132 official LGAs were processed,polygon count;unique LOCAL_CODE;output count,assertions and clean run,outputs/clean-run-log.md,does not validate boundary accuracy beyond input checks,ready for review
+C2,The GGC implementation is close to but not identical to the existing Green % table,GGC Green %;Existing Green %,absolute difference by LGA,outputs/image_validation_metrics.csv and outputs/representative_failure_cases.csv,implementation and source-version differences may explain disagreement,ready for review
+C3,GGC and the independent vegetation-index raster show partial rank consistency,GGC rank;Index mean rank,rank difference by LGA,outputs/image_validation_metrics.csv,second raster is not ground truth and its physical scale is not established,ready for review
+C4,Failure cases are concentrated differently by urban grouping,URBAN;Absolute rank difference,group summaries,outputs/image_validation_by_urban_group.csv,subgroup comparison is descriptive,ready for review

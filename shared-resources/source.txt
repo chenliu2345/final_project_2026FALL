@@ -1,0 +1,153 @@
+# Shared data sources for the Alberta LGA project
+
+Project topic: Greenness and Chronic Disease Prevalence across Alberta Local Geographic Areas.
+Study area: 132 official Alberta Local Geographic Areas (LGAs).
+Study period: 2023 for greenness and the health table used in the current analysis.
+
+This file records the source name and website for each external input. Files described as "derived" are project outputs generated from the external inputs by the scripts in this repository. Before the final D2L submission, verify the licence and redistribution terms for every external file.
+
+-------------------------------------------------------------------------------
+1. Chronic disease prevalence data
+-------------------------------------------------------------------------------
+
+Local file(s):
+- data/raw/figure-4.2.xlsx
+- courses/AIDA-2156/data/aida2156_eda_ready_2023.csv (derived analysis table)
+
+Official source name:
+- LGA age-standardized chronic disease prevalence rates per 100 population, 2023
+
+Website:
+- Alberta Open Government portal:
+  https://open.alberta.ca/dataset/lga-age-standardized-chronic-disease-prevalence-rates-per-100-population-2013-2020
+
+Use in this project:
+- Provides age-standardized prevalence rates for diabetes, hypertension, chronic obstructive pulmonary disease (COPD), and ischemic heart disease at the LGA level.
+- The project script pivots the disease records and joins them one-to-one to the LGA greenness table by LGA Code.
+
+Verified source note:
+- The current webpage content and the local workbook both describe/use 2023 records. The `2013-2020` wording appears only in the legacy Alberta Open Government URL/page identifier and does not describe the current records used in this project.
+- The workbook contains one sheet named `Figure 4.2`, and its `Year` column contains `2023` for the local records used by the project.
+- Local file SHA-256: 8D41210448003B45D48E981324A3C738F4160D1BFC301AC3A44004F0B0804335.
+
+-------------------------------------------------------------------------------
+2. Official Alberta LGA geography and boundary definitions
+-------------------------------------------------------------------------------
+
+Local file(s):
+- data/raw/alberta_lga_official.geojson
+- data/raw/official-standard-geographic-area-document.pdf
+
+Official source name:
+- AHS/AH Official Standard Geographies — Local Geographic Areas (LGA)
+
+Website:
+- Alberta Open Government, Official Standard Geographic Area document:
+  https://open.alberta.ca/dataset/a14b50c9-94b2-4024-8ee5-c13fb70abb4a/resource/70fd0f2c-5a7c-45a3-bdaa-e1b4f4c5d9a4/download/official-standard-geographic-area-document.pdf
+
+Use in this project:
+- Defines the official LGA framework and supports the 132-area study boundary.
+- The GeoJSON is the project working copy used for joins, zonal raster summaries, and spatial diagnostics.
+
+Important note:
+- The GeoJSON is stored as a project input/working copy. Record the exact download or preparation source for this file if the instructor requires a direct boundary-data URL.
+
+-------------------------------------------------------------------------------
+3. Green/grey classification raster for 2023
+-------------------------------------------------------------------------------
+
+Local file(s):
+- data/raw/ggc_cvg_2023.tif
+
+Official source name:
+- Urban greenness: Geospatial files — Green/grey classification for southern Canada: 2023
+
+Website:
+- Statistics Canada, Census of Environment, Urban greenness: Geospatial files:
+  https://www150.statcan.gc.ca/n1/pub/16-510-x/16-510-x2024003-eng.htm
+
+Technical documentation:
+- Urban greenness: Data product specifications:
+  https://www150.statcan.gc.ca/n1/pub/16-510-x/16-510-x2024004-eng.pdf
+
+Use in this project:
+- Provides the 230 m categorical raster used to calculate the LGA Green % measure.
+- In the Statistics Canada classification, raster value 2 means Green and value 1 means Grey.
+
+Important metadata:
+- The product covers southern Canada and is stored as a GeoTIFF.
+- The project workflow counts valid pixels with raster value 2 inside each LGA polygon.
+
+-------------------------------------------------------------------------------
+4. Average NDVI / vegetation-index raster for 2023
+-------------------------------------------------------------------------------
+
+Local file(s):
+- andvi_mivdn_2023/andvi_mivdn_2023.tif
+
+Official source name:
+- Urban greenness: Geospatial files — Average NDVI for southern Canada: 2023
+
+Website:
+- Statistics Canada, Census of Environment, Urban greenness: Geospatial files:
+  https://www150.statcan.gc.ca/n1/pub/16-510-x/16-510-x2024003-eng.htm
+
+Technical documentation:
+- Urban greenness: Data product specifications:
+  https://www150.statcan.gc.ca/n1/pub/16-510-x/16-510-x2024004-eng.pdf
+
+Use in this project:
+- Used as an independent continuous vegetation-index reference for the AIDA 2154 image-analysis check.
+- The project summarizes valid-pixel means, medians, and LGA-level ranks rather than imposing an unverified threshold.
+
+Important metadata:
+- The product specification describes average NDVI values as a float range of 0-20000, with NoData values for excluded areas. The local file contains a very negative NoData value and values in this storage scale.
+
+-------------------------------------------------------------------------------
+5. Sentinel-2 Level-2A imagery / visual reference
+-------------------------------------------------------------------------------
+
+Local file(s):
+- S2B_MSIL2A_20230829T183929_N0510_R070_T12UUD_20241019T081402.SAFE/...-ql.jpg
+
+Official source name:
+- Copernicus Sentinel-2 MSI Level-2A Bottom-of-Atmosphere (BOA) reflectance product
+
+Website:
+- Copernicus Data Space Ecosystem, Sentinel-2 data collection:
+  https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2
+
+Product documentation:
+- Copernicus Sentinel-2 data products:
+  https://sentinels.copernicus.eu/sentinel-data-access/sentinel-products/sentinel-2-data-products
+
+Use in this project:
+- The local SAFE quicklook is retained as a visual/source reference for the 2023 satellite acquisition.
+- It is not used as an individual-level health dataset and should not be interpreted as a complete coverage record without the original product metadata.
+
+-------------------------------------------------------------------------------
+6. Project-derived files
+-------------------------------------------------------------------------------
+
+Local file(s):
+- data/raw/lga_green_percentage_2023.csv
+- data/raw/alberta_lga_green_2023.geojson
+- courses/AIDA-2156/data/aida2156_eda_ready_2023.csv
+- AIDA 2154 and AIDA 2156 output tables and figures
+
+Source name:
+- Project-derived outputs; no separate external website.
+
+Derivation:
+- `courses/AIDA-2362/working-notes/scripts/calculate_lga_green_pct.py` calculates Green % from the official LGA GeoJSON and the Statistics Canada GGC raster.
+- `courses/AIDA-2362/working-notes/scripts/build_eda_ready_table.py` joins the health workbook to the Green % table by LGA Code.
+- The AIDA 2154 and AIDA 2156 scripts generate validation, EDA, sensitivity, and summary outputs from these prepared inputs.
+
+-------------------------------------------------------------------------------
+7. Source and permission reminder
+-------------------------------------------------------------------------------
+
+- Use only public or instructor-approved files.
+- Keep source names, websites, retrieval/version dates, licences, CRS, units, and limitations in the final package.
+- Do not add credentials, restricted health records, personal data, or files that cannot be redistributed.
+- The website links above identify the official source portals; they do not by themselves confirm that every local copy may be redistributed in a D2L ZIP.
