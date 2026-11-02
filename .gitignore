@@ -38,3 +38,6 @@ S2B_MSIL2A_*.SAFE/
 Greengrey classification for southern Canada 2023/ggc_cvg_2023.tif
 shared-resources/data/raw/ggc_cvg_2023.tif
 shared-resources/data/raw/andvi_mivdn_2023.tif
+
+# Derived binary raster is reproducible locally but too large for GitHub
+courses/AIDA-2362/outputs/ggc_green_binary_2023.tif
