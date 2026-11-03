@@ -49,3 +49,20 @@ Submit the complete GIS package through the AIDA 2362 D2L assignment. For GIS-on
 ## Shared project dates and class activities
 
 The final project is due in D2L on **December 7, 2026**. Check the course assignment for the exact time and required package. In-class presentations take place during Week 14 or Week 15; the presentation schedule will be posted in D2L. Each student will review at least one assigned classmate's repository or code plan and submit the peer-review template in D2L. The peer-review schedule and template will be posted in D2L. Complete all project work by the end of Week 15.
+
+## Current release-candidate evidence
+
+The current QGIS release candidate is stored in this course folder:
+
+- Project: `Alberta_LGA_Greenness.qgz`
+- Final spatial layer: `outputs/lga_green_health_green_pixels_2023.gpkg`
+- Exact table equivalent: `outputs/lga_green_health_green_pixels_2023.csv`
+- Processing evidence: `working-notes/processing-log/processing-history1.log` and `processing-history2.log`
+- Metadata sidecar: `outputs/lga_green_health_green_pixels_2023.qmd`
+- Map exports: the five PDF files in `maps/`
+
+The final table contains 132 LGA records and includes `green_count`, `green_sum`, `green_pct`, and the four 2023 chronic-disease prevalence fields. `green_pct` is calculated as `green_sum / green_count * 100`, where raster value 2 represents Green.
+
+The project uses relative paths. The derived binary raster `outputs/ggc_green_binary_2023.tif` is intentionally excluded from GitHub because it is approximately 1 GB; it remains available locally and should be included in the D2L package only if redistribution is permitted, or regenerated from the documented source and workflow.
+
+The maps are descriptive area-level products. They should not be interpreted as individual exposure estimates or causal evidence.
