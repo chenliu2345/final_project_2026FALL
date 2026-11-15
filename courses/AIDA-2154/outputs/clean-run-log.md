@@ -6,5 +6,5 @@
 - Baseline class: GGC raster value 2
 - Index NoData: values <= -1e20 excluded
 - Validation: LGA index mean/median and rank agreement; no unverified NDVI threshold was used
-- Runtime seconds: 6.97
+- Runtime seconds: 8.60
 - Validation status: outputs generated; inspect failure cases and source permissions before release.

@@ -1,5 +1,7 @@
 # Final project workspace — Chen Liu
 
+For Windows setup, VS Code kernel selection, QGIS/Python configuration, and running instructions, see [`SETUP.md`](SETUP.md).
+
 Welcome. This private repository is your workspace for the final project in **AIDA 2154, AIDA 2156, AIDA 2362**. Your weekly graded labs remain separate assignments. Read this README, each course brief below, and the current D2L assignment before you begin.
 
 ## Your proposal and next steps
