@@ -3,7 +3,7 @@
 # AIDA 2154 and AIDA 2362 use the QGIS Python environment for GDAL/PyQGIS.
 
 pandas==2.3.3
-numpy==1.26.4
+numpy==2.5.5
 matplotlib==3.11.2
 
 # Notebook support for running the EDA notebook in VS Code.

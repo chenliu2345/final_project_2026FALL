@@ -1,0 +1,23 @@
+{
+  "tool": "GeoPandas",
+  "boundary_path": "C:\\Users\\chenl\\RDP-Fall-2026\\aida-final-project-chen-liu\\shared-resources\\data\\raw\\alberta_lga_official.geojson",
+  "green_table_path": "C:\\Users\\chenl\\RDP-Fall-2026\\aida-final-project-chen-liu\\shared-resources\\data\\raw\\lga_green_percentage_2023.csv",
+  "qgis_table_path": "C:\\Users\\chenl\\RDP-Fall-2026\\aida-final-project-chen-liu\\courses\\AIDA-2362\\outputs\\lga_green_health_green_pixels_2023.csv",
+  "boundary_crs": "EPSG:4326",
+  "boundary_features": 132,
+  "green_table_rows": 132,
+  "qgis_table_rows": 132,
+  "invalid_geometries": 0,
+  "empty_geometries": 0,
+  "duplicate_boundary_codes": [],
+  "duplicate_green_codes": [],
+  "duplicate_qgis_codes": [],
+  "boundary_missing_green_codes": [],
+  "green_missing_boundary_codes": [],
+  "qgis_missing_boundary_codes": [],
+  "green_missing_qgis_codes": [],
+  "qgis_join_failures": 0,
+  "max_green_pct_absolute_difference": 0.0,
+  "green_pct_within_1e-5": true,
+  "status": "PASS"
+}

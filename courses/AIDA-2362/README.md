@@ -65,4 +65,10 @@ The final table contains 132 LGA records and includes `green_count`, `green_sum`
 
 The project uses relative paths. The derived binary raster `outputs/ggc_green_binary_2023.tif` is intentionally excluded from GitHub because it is approximately 1 GB; it remains available locally and should be included in the D2L package only if redistribution is permitted, or regenerated from the documented source and workflow.
 
+The QGIS workflow is the primary evidence chain. The `validation/` folder adds
+lightweight cross-tool checks: `geopandas_validation.py` checks the final
+geometry, CRS, identifiers, joins, row counts, and Green-% values, while
+`postgis_validation.sql` checks the imported spatial tables with PostGIS. These
+checks support QGIS; they do not replace its raster zonal-statistics workflow.
+
 The maps are descriptive area-level products. They should not be interpreted as individual exposure estimates or causal evidence.

@@ -4,7 +4,7 @@ This project is designed for Windows and contains three separate course contribu
 
 - **AIDA 2154 — COMPUTER VISION**: uses geospatial imagery and requires the QGIS Python libraries for GDAL/PROJ/Shapely support.
 - **AIDA 2156 — EDA**: uses the root Python virtual environment.
-- **AIDA 2362 — GIS**: uses QGIS to open and run the portable `.qgz` project.
+- **AIDA 2362 — GIS**: uses QGIS to open and run the portable `.qgz` project. A small optional validation layer uses GeoPandas; PostGIS validation requires a separate PostgreSQL/PostGIS installation.
 
 ## 1. One-click setup for the shared Python environment
 
@@ -27,7 +27,7 @@ The script requires Python 3.12. If the package download is blocked, run it agai
 If the batch file cannot be used, run:
 
 ```powershell
-cd C:\Users\chenl\RDP-Fall-2026\aida-final-project-chen-liu
+cd <repository-root>
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -87,6 +87,30 @@ courses/AIDA-2362/Alberta_LGA_Greenness.qgz
 
 The QGIS project uses relative paths. Keep the repository folder structure unchanged when moving or extracting the project.
 
+### 6.1 Run the GeoPandas validation
+
+The QGIS project remains the primary GIS workflow. GeoPandas is used only to
+independently check geometry validity, CRS, LGA identifiers, joins, row counts,
+and Green-% consistency with the final QGIS CSV.
+
+From the repository root, install the validation dependencies and run:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r courses\AIDA-2362\validation\requirements.txt
+.\.venv\Scripts\python.exe courses\AIDA-2362\validation\geopandas_validation.py
+```
+
+The script writes its JSON summary and comparison CSV to
+`courses/AIDA-2362/validation/`.
+
+### 6.2 Run the PostGIS validation
+
+PostGIS is not required to open the QGIS project. If PostgreSQL/PostGIS and
+GDAL/OGR are installed, follow the import commands and `psql` command at the
+top of `courses/AIDA-2362/validation/postgis_validation.sql`. The SQL checks
+feature counts, geometry validity, SRID, duplicate IDs, and unmatched IDs. It
+does not replace QGIS raster zonal statistics.
+
 ## 7. Open the HTML showcase
 
 Open:
@@ -104,4 +128,6 @@ The HTML showcase does not require Python or Streamlit. It presents the results 
 | AIDA 2154 notebook | QGIS 3.44.14 Python |
 | AIDA 2156 notebook | Root `.venv` |
 | AIDA 2362 project | QGIS desktop |
+| AIDA 2362 GeoPandas check | Root `.venv` plus `courses/AIDA-2362/validation/requirements.txt` |
+| AIDA 2362 PostGIS check | PostgreSQL/PostGIS plus GDAL/OGR, optional |
 | HTML showcase | Browser |
