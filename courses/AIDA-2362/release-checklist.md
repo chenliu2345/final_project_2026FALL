@@ -11,6 +11,7 @@
 - [x] Five PDF map layouts were exported under `maps/`.
 - [x] Map notes identify the 2023 study period and area-level interpretation.
 - [x] The approximately 1 GB derived binary raster is excluded from GitHub and documented for local/D2L handling.
+- [x] CRS, metre units, spatial limitations, governance considerations, release conditions, and no-go conditions are documented in `gis-decision-brief.md`.
 
 ## Before D2L submission
 
@@ -18,3 +19,4 @@
 - [ ] Confirm that the local raster source is included or that the documented regeneration step is available.
 - [ ] Review source permissions and licence terms for every included input.
 - [ ] Add the final ZIP manifest and presentation evidence.
+- [ ] Confirm the decision brief remains beside the maps and table in the final package.

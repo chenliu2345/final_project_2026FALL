@@ -18,6 +18,8 @@ These values describe patterns between areas. They do not show that greenness ca
 
 The package compares all LGAs, a version trimming the lowest and highest 5% of Green %, and separate urban-dominant/non-urban-dominant groups. A 5-nearest-neighbour Moran diagnostic is included because nearby LGAs may not be independent. Bootstrap intervals use resampling of LGA records and should not be treated as causal population confidence intervals.
 
+The 5% trimming sensitivity preserves the positive direction for all four outcomes and leaves the overall associations broadly similar: COPD Pearson r changes from 0.376 across 132 LGAs to 0.356 across 118, while IHD changes from 0.355 to 0.388. The urban split is more consequential. COPD is 0.082 in the 40 urban-dominant LGAs versus 0.300 in the 92 non-urban-dominant LGAs, and IHD is 0.047 versus 0.118. The overall COPD and IHD patterns therefore are not stable across urban context and should be treated as exploratory signals, not general Alberta-wide relationships. The corrected AIDA 2154 NoData run matches the existing Green % input exactly to the reported precision, so the AIDA 2156 values and conclusions did not change; the upstream correction removes a measurement discrepancy but does not create causal evidence.
+
 ## Appropriate use
 
 Use this package to identify descriptive patterns and questions for further environmental-health research. Do not use it to infer individual risk, rank communities, make clinical decisions, or set a policy threshold.

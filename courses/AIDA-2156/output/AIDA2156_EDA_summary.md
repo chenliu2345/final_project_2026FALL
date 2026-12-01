@@ -20,6 +20,9 @@
 ## Sensitivity and uncertainty
 - Bootstrap intervals describe resampling uncertainty under an approximate independent-LGA assumption; they are not population-level causal confidence intervals.
 - `sensitivity-results.csv` compares all LGAs, trimmed Green % extremes, and the two urban-group subsets.
+- The 5% trimmed analysis preserves the positive direction for all four outcomes and leaves the overall magnitudes broadly similar: COPD Pearson r changes from 0.376 (n=132) to 0.356 (n=118), and IHD changes from 0.355 to 0.388. Diabetes remains weak (0.069 to 0.031), while hypertension remains modest (0.227 to 0.207).
+- The urban split changes the interpretation more substantially. COPD is 0.082 Pearson r in 40 urban-dominant LGAs versus 0.300 in 92 non-urban-dominant LGAs; IHD is 0.047 versus 0.118. Therefore the overall COPD and IHD patterns are not stable across urban context and should remain exploratory rather than being described as a general Alberta-wide relationship.
+- The corrected AIDA 2154 NoData run matches the existing Green % input (MAE and maximum absolute difference 0.00 percentage points), so no AIDA 2156 values changed because this analysis already used that existing table. This resolves an upstream measurement discrepancy but does not strengthen the causal interpretation of the EDA.
 - `spatial-dependence-diagnostics.csv` reports a 5-nearest-neighbour Moran diagnostic. Nearby LGAs may not be independent, so simple p-values should not be treated as definitive.
 - The many outcomes and subgroup comparisons are exploratory and should not be presented as a single confirmatory test.
 

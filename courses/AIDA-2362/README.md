@@ -72,3 +72,7 @@ geometry, CRS, identifiers, joins, row counts, and Green-% values, while
 checks support QGIS; they do not replace its raster zonal-statistics workflow.
 
 The maps are descriptive area-level products. They should not be interpreted as individual exposure estimates or causal evidence.
+
+## GIS decision brief
+
+The bounded decision, CRS and unit justification, spatial limitations, governance review, release conditions, and no-go conditions are documented in [`gis-decision-brief.md`](gis-decision-brief.md). The raster uses NAD 1983 / Canada Albers metre units; LGA boundaries begin in EPSG:4326 and are transformed into the raster CRS for pixel-centre tests and zonal counts.
