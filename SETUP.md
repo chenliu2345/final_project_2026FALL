@@ -50,22 +50,13 @@ for AIDA 2156. Do not use this kernel for the full AIDA 2154 image workflow beca
 
 ## 4. Run AIDA 2154 COMPUTER VISION
 
-Select this interpreter for the 2154 notebook:
+Select a Python interpreter that satisfies `courses/AIDA-2154/requirements.txt` for the 2154 notebook. It must be able to import GDAL, Shapely, numpy, and pandas; the repository does not require a fixed QGIS installation path.
 
 ```text
-C:\Program Files\QGIS 3.44.14\apps\Python312\python.exe
+the active interpreter selected for the notebook
 ```
 
-The first setup cell in `courses/AIDA-2154/AIDA2154_Image_Analysis.ipynb` sets the QGIS data paths:
-
-```python
-import os
-
-os.environ["PROJ_LIB"] = r"C:\Program Files\QGIS 3.44.14\share\proj"
-os.environ["GDAL_DATA"] = r"C:\Program Files\QGIS 3.44.14\apps\gdal\share\gdal"
-```
-
-After selecting the QGIS kernel, restart the kernel and run the notebook from the first cell. These paths prevent PostgreSQL/PostGIS from supplying an incompatible `proj.db`.
+The notebook uses the active interpreter's GDAL/PROJ configuration and does not set machine-specific data paths. Restart the selected kernel and run the notebook from the first cell.
 
 ## 5. Run AIDA 2156 EDA
 
@@ -125,7 +116,7 @@ The HTML showcase does not require Python or Streamlit. It presents the results 
 
 | Work | Environment |
 |---|---|
-| AIDA 2154 notebook | QGIS 3.44.14 Python |
+| AIDA 2154 notebook | Python environment satisfying `courses/AIDA-2154/requirements.txt` |
 | AIDA 2156 notebook | Root `.venv` |
 | AIDA 2362 project | QGIS desktop |
 | AIDA 2362 GeoPandas check | Root `.venv` plus `courses/AIDA-2362/validation/requirements.txt` |

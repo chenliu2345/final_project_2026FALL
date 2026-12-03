@@ -1,0 +1,52 @@
+README.md
+ai-use-declaration.md
+gis-decision-brief.md
+release-checklist.md
+Alberta_LGA_Greenness.qgz
+maps/COPD Prevalence Map.pdf
+maps/Diabetes Prevalence Map.pdf
+maps/Green Percentage Map.pdf
+maps/Hypertension Prevalence Map.pdf
+maps/IHD Prevalence Map.pdf
+outputs/README.md
+outputs/lga_green_health_green_pixels_2023.qmd
+outputs/lga_green_health_green_pixels_2023.csv
+outputs/lga_green_health_green_pixels_2023.gpkg
+outputs/lga_green_health_2023.gpkg
+outputs/lga_green_joined.gpkg
+outputs/lga_green_pixel_counts.gpkg
+outputs/lga_geometry_check.gpkg
+outputs/LGA_offcial_boundary.gpkg
+outputs/sensitivity-check.md
+outputs/sensitivity-check.csv
+validation/README.md
+validation/geopandas_validation.py
+validation/geopandas-validation-results.md
+validation/geopandas-validation-results.json
+validation/geopandas-value-comparison.csv
+validation/postgis_validation.sql
+validation/postgis-validation-results.md
+working-notes/README.md
+working-notes/processing-log/processing-history1.log
+working-notes/processing-log/processing-history2.log
+working-notes/scripts/calculate_lga_green_pct.py
+working-notes/scripts/build_eda_ready_table.py
+working-notes/scripts/changed_variable_sensitivity.py
+../../shared-resources/data/raw/alberta_lga_official.geojson
+../../shared-resources/data/raw/ggc_cvg_2023.tif
+../../shared-resources/data/raw/lga_green_percentage_2023.csv
+../../shared-resources/data/processed/aida2156_eda_ready_2023.csv
+
+# Conditional local/D2L file: include only if redistribution is permitted;
+# otherwise regenerate from the documented QGIS workflow.
+outputs/ggc_green_binary_2023.tif
+
+# Shared project evidence included at the ZIP root level.
+../../functional-requirements-test-register.md
+../../project-charter.md
+../../scope-matrix.md
+../../project-progress.md
+../../presentation/final-demo-notes.md
+../../shared-resources/data-inventory.md
+../../shared-resources/provenance-and-permissions.md
+../../shared-resources/source.txt

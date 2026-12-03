@@ -2,7 +2,7 @@
 
 ## Executed check
 
-The GDAL/Shapely workflow processed all 132 official LGAs in the local QGIS 3.44.14 Python environment. It checked the polygon count, unique LGA codes, matching raster CRS and dimensions, valid pixels, and one-to-one matching against the existing Green % table.
+The GDAL/Shapely workflow processed all 132 official LGAs in the documented GIS-enabled Python environment. It checked the polygon count, unique LGA codes, matching raster CRS and dimensions, valid pixels, and one-to-one matching against the existing Green % table.
 
 ## Results
 

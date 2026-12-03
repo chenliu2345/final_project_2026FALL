@@ -9,6 +9,7 @@ __pycache__/
 **/__pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.codex-build/
 
 # Local secrets and credentials
 .env
@@ -23,6 +24,7 @@ Thumbs.db
 *.log
 !courses/AIDA-2362/working-notes/processing-log/*.log
 *.tmp
+*.zip
 ~$*
 tmp/
 **/tmp/

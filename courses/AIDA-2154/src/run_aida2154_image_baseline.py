@@ -143,7 +143,7 @@ def main():
     group.groupby("Urban group")[["GGC Green %", "Index mean", "Index median", "Absolute rank difference"]].agg(["count", "mean", "median", "max"]).round(6).to_csv(OUTPUT / "image_validation_by_urban_group.csv")
 
     elapsed = time.perf_counter() - started
-    run_log = ["# AIDA 2154 image-analysis run log", "", f"- LGA features processed: {len(results)}", f"- GGC raster: {GGC}", f"- Vegetation-index raster: {NDVI}", "- Baseline class: GGC raster value 2", f"- GGC NoData: value {ggc_nodata} excluded from valid-pixel denominators", "- Index NoData: values <= -1e20 excluded", "- Validation: LGA index mean/median and rank agreement; no unverified NDVI threshold was used", f"- Runtime seconds: {elapsed:.2f}", "- Validation status: outputs generated; inspect failure cases and source permissions before release."]
+    run_log = ["# AIDA 2154 image-analysis run log", "", f"- LGA features processed: {len(results)}", f"- GGC raster: {GGC.relative_to(PROJECT).as_posix()}", f"- Vegetation-index raster: {NDVI.relative_to(PROJECT).as_posix()}", "- Baseline class: GGC raster value 2", f"- GGC NoData: value {ggc_nodata} excluded from valid-pixel denominators", "- Index NoData: values <= -1e20 excluded", "- Validation: LGA index mean/median and rank agreement; no unverified NDVI threshold was used", f"- Runtime seconds: {elapsed:.2f}", "- Validation status: outputs generated; inspect failure cases and source permissions before release."]
     (OUTPUT / "clean-run-log.md").write_text("\n".join(run_log) + "\n", encoding="utf-8")
     print(f"processed={len(results)}")
     print(f"runtime_seconds={elapsed:.2f}")

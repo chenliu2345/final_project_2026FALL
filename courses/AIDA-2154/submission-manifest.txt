@@ -1,3 +1,5 @@
+README.md
+requirements.txt
 analysis-plan.md
 AIDA2154_Image_Analysis.ipynb
 data/README.md
@@ -5,6 +7,7 @@ data/data-dictionary.csv
 data/provenance.txt
 src/run_aida2154_image_baseline.py
 src/tests_or_assertions.py
+src/README.md
 outputs/README.md
 outputs/clean-run-log.md
 outputs/image_validation_by_urban_group.csv

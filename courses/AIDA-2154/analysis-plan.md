@@ -18,10 +18,16 @@ The baseline is the existing GGC classification: Green % = green-class pixels / 
 
 The unit of evaluation is the LGA, not an individual pixel. The script records valid-pixel counts, missing/empty zones, baseline differences, rank differences, and the largest disagreement cases. It also reports results by the official `URBAN` field so that failures are not hidden by the large rural group.
 
+## Leakage and upstream-source controls
+
+There is no train/test model split because this is a deterministic measurement-validation workflow, not a predictive model. To prevent information leakage, the LGA boundaries, raster identities, class definition, NoData rules, and metrics are fixed before reading the result table; the existing Green % table is used only as a post-run comparison, never to tune the image calculation. No per-LGA result is used to choose a threshold or revise the baseline. The notebook and script write aggregate outputs only and do not write source data back into the inputs.
+
+The GGC classification raster and the vegetation-index raster are not treated as fully independent evidence. Both are 2023 remote-sensing products covering the same Alberta geography and may share upstream imagery, preprocessing, projection, or temporal compositing. Their rank agreement is therefore a same-period, potentially same-source consistency check, not external ground truth. A genuinely independent validation would require field labels or a documented sensor/product lineage review.
+
 ## Checks and limits
 
 Before summarising results, the script checks raster CRS alignment, pixel dimensions, polygon count, unique LGA codes, valid counts, and the expected output count of 132. It does not tune a predictive model. Index rank agreement is a measurement-consistency diagnostic, not ground truth. A 230 m raster can mix land covers within an LGA, and the GGC class definition may include natural and agricultural land.
 
 ## Reproduction
 
-Run `python src/run_aida2154_image_baseline.py` from `courses/AIDA-2154/` in the QGIS Python environment with GDAL, Shapely, numpy, and pandas. The script writes per-LGA validation results, overall metrics, failure cases, and a run log to `outputs/`. The repository's base Python environment does not include the GIS libraries; QGIS 3.44.14 supplies them.
+Run `python src/run_aida2154_image_baseline.py` from `courses/AIDA-2154/` in any environment that satisfies `requirements.txt` and can import GDAL, Shapely, numpy, and pandas. The script writes per-LGA validation results, overall metrics, failure cases, and a run log to `outputs/`. Do not rely on a machine-specific QGIS installation path; the notebook uses the active Python environment's GIS libraries.

@@ -46,8 +46,8 @@ echo.
 echo Use this kernel for AIDA 2156:
 echo   Python (.venv) - AIDA Final Project
 echo.
-echo AIDA 2154 still requires QGIS 3.44.14 Python:
-echo   C:\Program Files\QGIS 3.44.14\apps\Python312\python.exe
+echo AIDA 2154 requires a Python environment that satisfies courses\AIDA-2154\requirements.txt
+echo   and provides GDAL, Shapely, numpy, and pandas. Select that environment for the notebook.
 echo.
 echo AIDA 2362 is opened in QGIS using the .qgz project file.
 echo.

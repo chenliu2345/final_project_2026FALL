@@ -28,6 +28,9 @@ The course final submission is a complete, portable QGIS project package through
 - accessible decision map and exact text/table equivalent;
 - bounded decision brief with uncertainty, scale, limitations, implementation and no-go conditions, and next evidence;
 - privacy, bias, community-impact and Indigenous-authority review; manifest, release checklist, README, and AI declaration.
+- the shared functional-requirements test evidence, course contribution map, and AI-use statement required for the portable ZIP.
+
+The shared project must identify at least 10 testable functions overall. The repository's `functional-requirements-test-register.md` records the acceptance tests and evidence paths; include that file and `scope-matrix.md` in the ZIP.
 
 The published 25-point rubric covers decision context (3), authorized data/provenance/governance (3), reproducible QGIS workflow/validation (5), spatial analysis/sensitivity (5), accessible map/equivalent (3), uncertainty/privacy/community/authority (3), and recommendation/ZIP/AI/presentation (3). A successful processing run by itself is not sufficient release evidence.
 
@@ -44,11 +47,11 @@ At each checkpoint, record the evidence path and the next action in `project-pro
 
 ## Submission and presentation
 
-Submit the complete GIS package through the AIDA 2362 D2L assignment. For GIS-only work, Git is optional; a Git repository never replaces the required D2L QGIS package. If you are also taking other courses, this repository can hold permitted GIS project notes/history, but you still submit the GIS package in D2L. Present in class during Week 14 or Week 15. Keep weekly graded labs separate.
+Submit one complete ZIP file to the AIDA 2362 D2L Final Professional Project assignment. The ZIP must contain the portable QGIS project, permitted inputs and derived layers, spatial decision plan, data/provenance evidence, processing record, baseline and changed-variable analysis, accessible maps and table equivalent, decision brief, README, manifest, AI-use statement, functional-requirements evidence, and course contribution map. Git is optional and a repository link is supplementary only; it does not replace the ZIP. Present in class during Week 14 or Week 15. Keep weekly graded labs separate.
 
 ## Shared project dates and class activities
 
-The final project is due in D2L on **December 7, 2026**. Check the course assignment for the exact time and required package. In-class presentations take place during Week 14 or Week 15; the presentation schedule will be posted in D2L. Each student will review at least one assigned classmate's repository or code plan and submit the peer-review template in D2L. The peer-review schedule and template will be posted in D2L. Complete all project work by the end of Week 15.
+The current D2L instructions define the due date, late window, and peer-review process. Follow those instructions for the complete ZIP and separate peer-review submission.
 
 ## Current release-candidate evidence
 
@@ -72,6 +75,8 @@ geometry, CRS, identifiers, joins, row counts, and Green-% values, while
 checks support QGIS; they do not replace its raster zonal-statistics workflow.
 
 The maps are descriptive area-level products. They should not be interpreted as individual exposure estimates or causal evidence.
+
+The changed-variable sensitivity gate is documented in `outputs/sensitivity-check.md` and must be completed before a downstream interpretation. It changes the Green class definition from raster value 2 to values 1 or 2 while holding boundaries, pixel rule, CRS, denominator, and joins fixed; the output must report changed IDs/counts and whether the bounded conclusion changes.
 
 ## GIS decision brief
 

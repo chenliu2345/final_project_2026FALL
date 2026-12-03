@@ -1,11 +1,14 @@
+README.md
 analysis-plan.md
 AIDA2156_EDA.ipynb
 data/data-dictionary.csv
 data/provenance.txt
 analysis/.eda_scripts/run_aida2156_eda.py
 analysis/tests_or_assertions.py
+analysis/README.md
 app-or-report/report.md
 app-or-report/accessibility-notes.md
+app-or-report/README.md
 output/AIDA2156_EDA_summary.md
 output/claim-evidence-index.csv
 output/clean-run-log.md

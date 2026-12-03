@@ -4,6 +4,10 @@ The main release-candidate output is `lga_green_health_green_pixels_2023.gpkg`. 
 
 The matching text/table equivalent is `lga_green_health_green_pixels_2023.csv`.
 
+## Changed-variable sensitivity check
+
+`sensitivity-check.md` and `sensitivity-check.csv` record the predeclared changed-variable check. The baseline uses the project rule `Green = raster value 2`; the changed specification uses `Green = raster values 1 or 2` while keeping the same 132 boundaries, pixel-centre rule, CRS, and health join. This changes the classification variable rather than selectively changing LGAs. The changed IDs, counts, percentage differences, and any decision-impact flag must be reviewed before interpreting a spatial pattern.
+
 Key fields:
 
 - `green_count`: number of valid raster pixels intersecting each LGA;

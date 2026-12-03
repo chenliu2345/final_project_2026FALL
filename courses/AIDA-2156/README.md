@@ -18,7 +18,7 @@ Complete an individual, evidence-led exploratory data analysis for the approved 
 
 ## Required final deliverables
 
-Keep the evidence in `courses/AIDA-2156/`. The final clean ZIP must contain:
+Keep the evidence in `courses/AIDA-2156/`. The final repository must contain:
 
 - `analysis-plan.md`: bounded question/decision, audience, unit, period, denominator, practical criterion, claim plan, stop rules, and dated changes;
 - `data/data-dictionary.csv` and `data/provenance.txt`: authorized input, grain, units, missing codes, source/version, permission, privacy review, synthetic/external status, and checksum;
@@ -26,10 +26,10 @@ Keep the evidence in `courses/AIDA-2156/`. The final clean ZIP must contain:
 - `claim-evidence-index.csv`: each decision claim linked to fields, quality checks, method, output, uncertainty, sensitivity, limitation, and release status;
 - `output/`: labelled figures/tables, validation evidence, clean-run log, and `sensitivity-results.csv` with at least two changed specifications and decision impact;
 - `app-or-report/`: explanatory report or local app, equivalent values in a table, and accessibility notes for keyboard/non-colour/static access and text alternatives;
-- `governance-and-release.md`, `limitations-and-next-evidence.md`, `ai-use-declaration.md`, `retrospective.md`, and `peer-review.md`;
+- `governance-and-release.md`, `limitations-and-next-evidence.md`, `ai-use-declaration.md`, and `retrospective.md`; peer review is submitted separately through the course peer-review process;
 - exact environment lock(s), `submission-manifest.txt`, README/run instructions, and all permitted supporting files.
 
-A fresh copy must run using permitted inputs and leave a dated log without secrets or machine-specific paths. Exclude virtual environments, caches, credentials, connection strings, restricted/raw data, nested ZIPs, and unrelated files. Run the supplied package validator before submitting; it checks structure and hygiene, not the quality of the reasoning.
+A fresh copy of the repository analysis must run using permitted inputs and leave a dated log without secrets or machine-specific paths. Exclude virtual environments, caches, credentials, connection strings, restricted/raw data, nested ZIPs, and unrelated files. Run the supplied package validator before submitting; it checks structure and hygiene, not the quality of the reasoning.
 
 The D2L rubric totals 25% across decision framing (2.5), data quality (3.5), exploration (4), statistical reasoning (4), sensitivity (2.5), accessible communication (2.5), governance/ethics/privacy/disclosure (2), reproducibility/repository/submission hygiene (2), and individual demonstration/defence (2).
 
@@ -46,8 +46,8 @@ Use the shared formative checkpoints; they do not change the project weight. Bri
 
 ## Submission and presentation
 
-Submit the final ZIP and present in class during Week 14 or Week 15, as scheduled. D2L is the official submission and grade location. Git is useful for private version history but does not replace the required D2L package. Keep weekly graded labs separate.
+Submit one short text file containing the private final-project repository link to the AIDA 2156 D2L Final Professional Project assignment. No project ZIP is required for this course. Present in class during Week 14 or Week 15, as scheduled. D2L is the official submission and grade location. Keep weekly graded labs separate.
 
 ## Shared project dates and class activities
 
-The final project is due in D2L on **December 7, 2026**. Check the course assignment for the exact time and required package. In-class presentations take place during Week 14 or Week 15; the presentation schedule will be posted in D2L. Each student will review at least one assigned classmate's repository or code plan and submit the peer-review template in D2L. The peer-review schedule and template will be posted in D2L. Complete all project work by the end of Week 15.
+The current D2L instructions define the due date, late window, and peer-review process. Follow those instructions for the repository-link text file and separate peer-review submission.

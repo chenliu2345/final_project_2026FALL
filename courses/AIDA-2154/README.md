@@ -1,6 +1,22 @@
-# AIDA 2154 Final Professional Project — Computer Vision
+# AIDA 2154 — Alberta LGA greenness image-analysis package
 
-**Individual assessment · 25% of the AIDA 2154 course grade**
+This folder is the course-specific image-analysis evidence package for the shared Alberta LGA project. It is not a generic assignment brief.
+
+## Decision and boundary
+
+The package answers one bounded question: can the 2023 GGC raster provide a reproducible LGA-level Green % baseline, and how consistent is it with a second vegetation-index raster? The intended user is a researcher or instructor reviewing an area-level measurement. The output must not be used for clinical decisions, individual exposure, community ranking, or operational land-management decisions.
+
+## Evidence package
+
+- `src/run_aida2154_image_baseline.py`: deterministic CPU-bounded workflow for all 132 official LGAs.
+- `outputs/`: refreshed metrics, per-LGA validation, failure cases, and clean run log.
+- `analysis-plan.md`: predeclared metrics, leakage controls, and the limitations of the two upstream rasters.
+- `model-and-data-card.md`, `governance-and-release.md`, `ai-use-declaration.md`: evidence, risk review, release conditions, and human verification.
+- `AIDA2154_Image_Analysis.ipynb`: guided reproducibility record; run it with an environment that satisfies `requirements.txt`.
+
+## Reproduce and release rule
+
+From this folder, install the documented dependencies and run `python src/run_aida2154_image_baseline.py`. Confirm 132 LGAs, zero unexpected baseline differences, and review `outputs/representative_failure_cases.csv` before release. The independent raster is a consistency check only; its possible shared upstream lineage is documented in `analysis-plan.md`.
 
 ## Purpose and boundary
 
@@ -18,7 +34,7 @@ Develop a bounded, reproducible computer-vision or image-analysis prototype that
 
 ## Required final deliverables
 
-Keep these items under `courses/AIDA-2154/` and use the clean project package required by D2L:
+Keep these items under `courses/AIDA-2154/` as the repository evidence for the D2L link submission:
 
 - authorized data documentation, provenance, and a data-selection/permission record;
 - reproducible computer-vision code and CPU-bounded run instructions;
@@ -27,7 +43,7 @@ Keep these items under `courses/AIDA-2154/` and use the clean project package re
 - evaluation results, error/slice analysis, compute/performance evidence, and representative failures;
 - limitations, bias/privacy/consent/authority/licensing/accessibility/security review, and a human-review rule;
 - model/data card, bounded enterprise recommendation, AI-use declaration and verification, and retrospective;
-- peer-review record and response; release checklist, clean package manifest, and presentation/demo notes.
+- clean package manifest, presentation/demo notes, AI declaration, and retrospective. Peer review is submitted separately through the course peer-review process.
 
 The published course rubric totals 25 marks: problem framing/data authority/evidence plan (4), implementation/baseline/selected approach and tested package (7), validation/leakage/metrics/errors/performance (6), responsible-use/model/data documentation/human review/recommendation (5), demonstration/defence/AI declaration/retrospective/release (3). Formative project gates do not add a separate grade.
 
@@ -44,8 +60,8 @@ Use `project-progress.md` to show evidence and the next action at each formative
 
 ## Submission and presentation
 
-Submit the clean course package through the AIDA 2154 D2L Final Professional Project assignment and include the repository evidence requested there. Present the working project in class in Week 14 or Week 15. Explain one result, the validation evidence, a limitation, and the human-review decision. Weekly graded labs remain separate.
+Submit one short text file containing the private final-project repository link to the AIDA 2154 D2L Final Professional Project assignment. No project ZIP is required for this course. The repository must make the image documentation, preparation, baseline, workflow, evaluation, failures, responsible-use recommendation, and reproduction instructions easy to find. Present the working project in class in Week 14 or Week 15 and explain one result, the validation evidence, a limitation, and the human-review decision.
 
 ## Shared project dates and class activities
 
-The final project is due in D2L on **December 7, 2026**. Check the course assignment for the exact time and required package. In-class presentations take place during Week 14 or Week 15; the presentation schedule will be posted in D2L. Each student will review at least one assigned classmate's repository or code plan and submit the peer-review template in D2L. The peer-review schedule and template will be posted in D2L. Complete all project work by the end of Week 15.
+The current D2L instructions define the due date, late window, and peer-review process. Follow those instructions for the repository-link text file and separate peer-review submission.
