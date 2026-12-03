@@ -12,11 +12,11 @@ The package answers one bounded question: can the 2023 GGC raster provide a repr
 - `outputs/`: refreshed metrics, per-LGA validation, failure cases, and clean run log.
 - `analysis-plan.md`: predeclared metrics, leakage controls, and the limitations of the two upstream rasters.
 - `model-and-data-card.md`, `governance-and-release.md`, `ai-use-declaration.md`: evidence, risk review, release conditions, and human verification.
-- `AIDA2154_Image_Analysis.ipynb`: guided reproducibility record; run it with an environment that satisfies `requirements.txt`.
+- `AIDA2154_Image_Analysis.ipynb`: guided results viewer; open it with standard Python/Jupyter after the GIS workflow and assertions have completed.
 
 ## Reproduce and release rule
 
-From this folder, install the documented dependencies and run `python src/run_aida2154_image_baseline.py`. Confirm 132 LGAs, zero unexpected baseline differences, and review `outputs/representative_failure_cases.csv` before release. The independent raster is a consistency check only; its possible shared upstream lineage is documented in `analysis-plan.md`.
+From this folder, use a GIS-enabled Python environment to run `python src/run_aida2154_image_baseline.py`, then run `python src/tests_or_assertions.py`. Confirm 132 LGAs, zero unexpected baseline differences, and review `outputs/representative_failure_cases.csv` before release. The notebook can then be opened with standard Python/Jupyter to display the saved outputs. The independent raster is a consistency check only; its possible shared upstream lineage is documented in `analysis-plan.md`.
 
 ## Purpose and boundary
 

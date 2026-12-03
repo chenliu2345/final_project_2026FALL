@@ -30,4 +30,4 @@ Before summarising results, the script checks raster CRS alignment, pixel dimens
 
 ## Reproduction
 
-Run `python src/run_aida2154_image_baseline.py` from `courses/AIDA-2154/` in any environment that satisfies `requirements.txt` and can import GDAL, Shapely, numpy, and pandas. The script writes per-LGA validation results, overall metrics, failure cases, and a run log to `outputs/`. Do not rely on a machine-specific QGIS installation path; the notebook uses the active Python environment's GIS libraries.
+Run `python src/run_aida2154_image_baseline.py` from `courses/AIDA-2154/` in a GIS-enabled Python environment that satisfies the documented dependencies and can import GDAL, Shapely, numpy, and pandas. The script writes per-LGA validation results, overall metrics, failure cases, and a run log to `outputs/`. After the script and `src/tests_or_assertions.py` pass, open `AIDA2154_Image_Analysis.ipynb` with a standard Python/Jupyter environment; the notebook only reads the saved CSV outputs and does not require a QGIS-specific kernel or machine-specific path.
